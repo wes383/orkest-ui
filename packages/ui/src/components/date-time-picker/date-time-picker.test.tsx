@@ -2,7 +2,7 @@ import { createRef } from 'react';
 
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Field, FieldLabel } from '../field';
 import { DateTimePicker } from './date-time-picker';
@@ -17,6 +17,17 @@ async function open(user: ReturnType<typeof userEvent.setup>, name = PLACEHOLDER
 function day(label: RegExp) {
   return within(screen.getByRole('grid')).getByRole('gridcell', { name: label });
 }
+
+// Without a value the calendar opens on the current month, so the tests that click a named
+// day would otherwise fail once the real date moves past November 2026.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-20T09:00:00'));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('DateTimePicker', () => {
   it('shows the placeholder until a value is selected', () => {
