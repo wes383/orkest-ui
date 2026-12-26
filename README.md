@@ -3,7 +3,7 @@
 A neutral-first React component library with semantic design tokens, accessible primitives, and
 light and dark themes.
 
-Documentation: [ui.wesluma.com/docs](https://ui.wesluma.com/docs/)
+Documentation: [ui.wesluma.com/docs](https://orkest-ui.vercel.app/docs/)
 
 ## Requirements
 
